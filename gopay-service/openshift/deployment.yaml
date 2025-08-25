@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gopay-service
+  labels:
+    app: gopay-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gopay-service
+  template:
+    metadata:
+      labels:
+        app: gopay-service
+    spec:
+      containers:
+      - name: gopay-service
+        image: default-route-openshift-image-registry.apps.ocp-one-gate-payment.skynux.fun/external-services/gopay-service:1.0.2-amd64
+
+        ports:
+        - containerPort: 8080
+        env:
+        - name: JAVA_OPTS
+          value: "-Xmx256m"
